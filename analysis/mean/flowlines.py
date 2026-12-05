@@ -181,7 +181,7 @@ for p in range(N):
 
 
     
-    fig2.subplots_adjust(left=0.08, right=0.96, bottom=0.075, top=0.89, wspace=0.3, hspace=0.125)
+    fig2.subplots_adjust(left=0.08, right=0.96, bottom=0.075, top=0.875, wspace=0.3, hspace=0.125)
 
 axs[0,2].legend(bbox_to_anchor=(0, 1, 1., 1.0), loc='lower center', frameon=False, ncols=2, fontsize=fs)
 axs[-1,1].set_xlabel('Distance from grounding line (km)', fontsize=fs)

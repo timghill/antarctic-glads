@@ -215,7 +215,7 @@ for p in [0,1,2,3,4]:
 
 
     
-    fig.subplots_adjust(left=0.07, right=0.95, bottom=0.05, top=0.9, wspace=0.3, hspace=0.1)
+    fig.subplots_adjust(left=0.07, right=0.95, bottom=0.05, top=0.88, wspace=0.3, hspace=0.1)
 
 axs[0,2].legend(bbox_to_anchor=(0, 1, 1., 1.0), loc='lower center', frameon=False, ncols=2)
 for ax in axs[-1]:

@@ -146,7 +146,7 @@ for p in range(N):
         #     alpha=0.25)
         ax.plot(ss[retreat_mask]/1e3, 
             (f_interp_glads_future - f_interp_glads_present)[retreat_mask], 
-            color=colors[1], label='GlaDS future - present', linestyle='solid')
+            color=colors[1], label=r'$\overline{N}_{\rm{GlaDS}}^{2050/2300} - \overline{N}_{\rm{GlaDS}}^{2015}$', linestyle='solid')
     # ax.plot(ss/1e3, f_interp_RF_present, color=colors[2], 
     #     label='RF present')
     # ax.fill_between(ss[retreat_mask]/1e3,
@@ -154,7 +154,7 @@ for p in range(N):
     #     alpha=0.25)
     ax.plot(ss[retreat_mask]/1e3, 
         (f_interp_RF - f_interp_RF_present)[retreat_mask], 
-        color=colors[3], label='RF future - present', linestyle='solid')
+        color=colors[3], label=r'$\overline{N}_{\rm{RF}}^{2050/2300} - \overline{N}_{\rm{RF}}^{2015}$', linestyle='solid')
     ax.set_ylim([-0.15, 0.185])
     ax.grid()
     ax.set_ylabel(r'$\Delta f_{\rm{w}}$ (-)', fontsize=fs, labelpad=0)
@@ -172,7 +172,7 @@ for p in range(N):
         #     alpha=0.25)
         ax.plot(ss[retreat_mask]/1e3, 
             (N_interp_glads_future - N_interp_glads_present)[retreat_mask]/1e6, 
-            color=colors[1], label='GlaDS future')
+            color=colors[1], label=r'$\overline{N}_{\rm{GlaDS}}^{2050/2300} - \overline{N}_{\rm{GlaDS}}^{2015}$')
     # ax.plot(ss/1e3, N_interp_RF_present/1e6, color=colors[2], 
     #     label='RF present')
     # ax.fill_between(ss[retreat_mask]/1e3,
@@ -180,7 +180,7 @@ for p in range(N):
     #     alpha=0.25)
     ax.plot(ss[retreat_mask]/1e3, 
         (N_interp_RF - N_interp_RF_present)[retreat_mask]/1e6, 
-        color=colors[3], label='RF future')
+        color=colors[3], label=r'$\overline{N}_{\rm{RF}}^{2050/2300} - \overline{N}_{\rm{RF}}^{2015}$')
     ax.set_ylim([-2.5, 1])
     # ax.legend()
     ax.grid()
@@ -194,18 +194,24 @@ for p in range(N):
         normal = 1
         # for ax in [ax1, axs[p,2]]:
         ax = axs[p,2]
-        ax.plot(ss[retreat_mask]/1e3, u_interp_poc_present[retreat_mask], label=r'$N_{\rm{POC}}$ present', 
+        ax.plot(ss[retreat_mask]/1e3, u_interp_poc_present[retreat_mask], 
+            label=r'${C}_{\rm{POC}}^{2015}$, ${N}_{\rm{POC}}^{2015}$', 
             color='gray', linestyle='dashed', alpha=alpha, linewidth=normal)
-        ax.plot(ss[retreat_mask]/1e3, u_interp_rf_present[retreat_mask], label=r'$N_{\rm{RF}}$ present', 
+        ax.plot(ss[retreat_mask]/1e3, u_interp_rf_present[retreat_mask], 
+            label=r'$\overline{C}_{\rm{RF}}^{2015}$, $\overline{N}_{\rm{RF}}^{2015}$', 
             color=colors[2], linestyle='solid', alpha=alpha, linewidth=normal)
-        ax.plot(ss[retreat_mask]/1e3, u_interp_glads_present[retreat_mask], label=r'$N_{\rm{GlaDS}}$ present', 
+        ax.plot(ss[retreat_mask]/1e3, u_interp_glads_present[retreat_mask], 
+            label=r'$\overline{C}_{\rm{GlaDS}}^{2015}$, $\overline{N}_{\rm{GlaDS}}^{2015}$', 
             color=colors[0], linestyle='solid', alpha=alpha, linewidth=normal)
-        ax.plot(ss[retreat_mask]/1e3, u_interp_poc_future[retreat_mask], label=r'$N_{\rm{POC}}$ future', 
+        ax.plot(ss[retreat_mask]/1e3, u_interp_poc_future[retreat_mask], 
+            label=r'$C_{\rm{POC}}^{2015}$, $N_{\rm{POC}}^{2050/2300}$',  
             color='dimgray', linestyle='dashed', alpha=alpha, linewidth=bold)
-        ax.plot(ss[retreat_mask]/1e3, u_interp_rf_future[retreat_mask], label=r'$N_{\rm{RF}}$ future', 
+        ax.plot(ss[retreat_mask]/1e3, u_interp_rf_future[retreat_mask], 
+            label=r'$\overline{C}_{\rm{RF}}^{2015}$, $\overline{N}_{\rm{RF}}^{2050/2300}$', 
             color=colors[3], linestyle='solid', alpha=alpha, linewidth=bold)
         if p in futureruns:
-            ax.plot(ss[retreat_mask]/1e3, u_interp_glads_future[retreat_mask], label=r'$N_{\rm{GlaDS}}$ future', 
+            ax.plot(ss[retreat_mask]/1e3, u_interp_glads_future[retreat_mask], 
+                label=r'$\overline{C}_{\rm{GlaDS}}^{2015}$, $\overline{N}_{\rm{GlaDS}}^{2050/2300}$', 
                 color=colors[1], linestyle='solid', alpha=alpha, linewidth=bold)
             # ax.set_ylim([0.75, 1])
             # ax.legend()
@@ -258,7 +264,7 @@ for p in range(N):
 
 
     
-    fig.subplots_adjust(left=0.08, right=0.925, bottom=0.075, top=0.89, wspace=0.3, hspace=0.125)
+    fig.subplots_adjust(left=0.08, right=0.925, bottom=0.075, top=0.875, wspace=0.3, hspace=0.125)
 
 axs[0,2].legend(bbox_to_anchor=(0, 1, 1., 1.0), loc='lower center', 
     frameon=False, ncols=2, fontsize=fs)
